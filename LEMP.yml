@@ -1,0 +1,188 @@
+#install lemp on target server
+---
+- name: install lemp on target server
+  hosts: targetserver
+  become: yes
+  tasks:
+  - name: install nginx, mariadb, php
+    ansible.builtin.dnf:
+      name:
+       - nginx
+       - php
+       - php-fpm
+       - mariadb105-server
+      state: present
+  - name: stop nginx disable httpd
+    ansible.builtin.systemd_service:
+      name: httpd
+      state: stopped
+      enabled: false
+  - name: start and enable nginx, mariadb, php
+    ansible.builtin.systemd_service:
+      name: "{{item}}"
+      state: started
+      enabled: true
+    loop:
+      - nginx
+      - mariadb
+      - php-fpm
+  - name: deploy php page
+    ansible.builtin.copy:
+      dest: /usr/share/nginx/html/index.html
+      content: |
+        <?php
+        $instance_ip = $_SERVER['SERVER_ADDR'];
+        ?>
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>LEMP Stack Deployment</title>
+        <style>
+        :root {
+          --neon-green: #39ff14;
+          --glow-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14;
+         }
+
+        body {
+          margin: 0;
+          padding: 0;
+          background-color: #050505;
+          color: var(--neon-green);
+          font-family: 'Courier New', Courier, monospace;
+          overflow: hidden;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          }
+
+          #bg-canvas {
+          position: fixed;
+          top: 0;
+          left: 0;
+          z-index: -1;
+          }
+
+          .container {
+          text-align: center;
+          border: 2px solid var(--neon-green);
+          padding: 40px;
+          background: rgba(0, 0, 0, 0.8);
+          box-shadow: var(--glow-shadow);
+          border-radius: 15px;
+          z-index: 10;
+          }
+
+        h1 {
+          font-size: 2.5rem;
+          text-transform: uppercase;
+          letter-spacing: 5px;
+          margin-bottom: 20px;
+          text-shadow: var(--glow-shadow);
+          }
+
+        .status-msg {
+          font-size: 1.2rem;
+          margin: 10px 0;
+          }
+
+          .ip-box {
+          background: #111;
+          padding: 10px;
+          display: inline-block;
+          margin-top: 20px;
+          border-radius: 5px;
+          border-left: 5px solid var(--neon-green);
+          }
+
+          .developer {
+          margin-top: 30px;
+          font-size: 0.9rem;
+          opacity: 0.8;
+          }
+
+          .sparkle {
+          position: absolute;
+          width: 4px;
+          height: 4px;
+          background: white;
+          border-radius: 50%;
+          pointer-events: none;
+          box-shadow: 0 0 10px white;
+          }
+          </style>
+          </head>
+          <body>
+
+          <canvas id="bg-canvas"></canvas>
+
+          <div class="container">
+        <h1>SYSTEM ONLINE</h1>
+        <p class="status-msg">LEMP Stack Deployed Successfully</p>
+
+        <div class="ip-box">
+          NODE_IP: <span id="ip-address"><?php echo $instance_ip; ?></span>
+        </div>
+
+        <div class="developer">
+          [ Developer: <span id="dev-name">Ganesh</span> ]
+        </div>
+        </div>
+
+        <script>
+          // Sparkle Effect
+          document.addEventListener('mousemove', (e) => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle';
+          sparkle.style.left = e.pageX + 'px';
+          sparkle.style.top = e.pageY + 'px';
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => {
+              sparkle.remove();
+          }, 800);
+          });
+
+          // Matrix-like Live Wallpaper
+          const canvas = document.getElementById('bg-canvas');
+          const ctx = canvas.getContext('2d');
+
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+
+          const particles = [];
+          for (let i = 0; i < 50; i++) {
+          particles.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              speed: Math.random() * 2 + 0.5,
+              radius: Math.random() * 2
+          });
+          }
+
+          function animate() {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          
+          ctx.fillStyle = '#003300';
+          particles.forEach(p => {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+              ctx.fill();
+              p.y += p.speed;
+              if (p.y > canvas.height) p.y = 0;
+          });
+          requestAnimationFrame(animate);
+          }
+        animate();
+          </script>
+          </body>
+          </html>
+
+      
+
+
+    
+       
