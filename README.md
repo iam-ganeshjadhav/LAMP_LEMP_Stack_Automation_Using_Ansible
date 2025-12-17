@@ -19,7 +19,7 @@ The automation installs required packages, manages services, and deploys a sampl
 ![PP-FPM](IMG/8.png)
 
 ## Architecture DIAGRAM
-![PP-FPM](IMG/7.png)
+![PP-FPM](IMG/1.png)
 
 ---
 
@@ -131,7 +131,7 @@ ansible-playbook -i inventory lemp.yml
 
 | Name | Screenshot |
 |------|------------|
-| LAMP | ![Nginx](IMG/1.png) |
+| LAMP | ![Nginx](IMG/7.png) |
 | LAMP FILE EXECUTION ON LINUX  | ![PHP-FPM](IMG/2.png) |
 | EC2 INSTANCE | ![Instance ](IMG/3.png) |
 | LEMP | ![Ninx](IMG/4.png) |
