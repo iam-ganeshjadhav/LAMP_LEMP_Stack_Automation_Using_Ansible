@@ -156,7 +156,7 @@ ansible-playbook -i inventory lemp.yml
 **Ganesh Jadhav**  
 Cloud & DevOps Enthusiast  
 BCA Graduate  
-Hands-on experience with AWS, Linux, Ansible, Terraform, CI/CD  
+E-MAIL: jadhavg9370@gmail.com
 
 ---
 
